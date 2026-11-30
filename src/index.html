@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Besh qavatli savdo markazini uch o‘lchamda tomosha qiling.">
+    <title>Savdo markazi</title>
+    <link rel="preload" as="image" href="./assets/entrance.jpg">
+    <link rel="stylesheet" href="./site.css">
+    <script type="importmap">{"imports":{"three":"./vendor/three.js"}}</script>
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="visual">
+        <canvas aria-label="Savdo markazining ichki ko‘rinishi" role="img"></canvas>
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+      <section class="caption" id="entrance" aria-label="Kirish">
+        <h1>Savdo markazi</h1>
+        <div class="controls">
+          <button id="enter" class="primary" type="button" disabled>Savdo markaziga kirish</button>
+          <button id="order" type="button">Do‘kon buyurtma qilish</button>
+        </div>
+        <div id="loading">
+          <progress id="loading-progress" max="1" aria-label="Yuklanish jarayoni"></progress>
+          <p id="loading-text" aria-live="off">Ichki ko‘rinish tayyorlanmoqda…</p>
+        </div>
+      </section>
+      <p id="status" class="notice" role="status" hidden></p>
+      <button type="button" class="fullscreen" id="fullscreen">To‘liq ekran</button>
+      <div class="inside" id="inside" hidden>
+        <div id="location" class="location" aria-live="polite">1-qavat</div>
+        <button class="minimap" id="map-toggle" type="button" aria-label="Xarita va do‘konlar ro‘yxati">
+          <span id="mini-map" aria-hidden="true"></span>
+        </button>
+        <p id="destination" class="destination" hidden></p>
+        <nav class="dock" aria-label="Tashrif boshqaruvi">
+          <button type="button" id="directory">Do‘konlar</button>
+          <button type="button" id="help">Boshqaruv</button>
+          <button type="button" id="graphics">Grafika</button>
+          <button type="button" id="start" class="primary">Yurishni davom ettirish</button>
+        </nav>
+        <p class="walking-shortcuts"><kbd>M</kbd> Xarita <kbd>Esc</kbd> Menyu</p>
+      </div>
+      <p id="lift-hint" hidden></p>
+      <dialog id="lift-menu" aria-labelledby="lift-title">
+        <header class="panel-heading">
+          <h2 id="lift-title">Qavatni tanlang</h2>
+          <button id="lift-close" class="close" type="button" aria-label="Yopish">×</button>
+        </header>
+        <div id="lift-floors"></div>
+      </dialog>
+      <dialog id="visitor-panel" aria-labelledby="panel-title">
+        <header class="panel-heading">
+          <h2 id="panel-title"></h2>
+          <button id="panel-close" class="close" type="button" aria-label="Yopish">×</button>
+        </header>
+        <section id="directory-panel" hidden>
+          <div class="directory-layout">
+            <div class="map-column">
+              <label for="directory-floor">Qavat</label>
+              <select id="directory-floor"></select>
+              <div id="directory-map"></div>
+            </div>
+            <div class="results-column">
+              <label for="store-search">Do‘kon raqami</label>
+              <input id="store-search" type="search" autocomplete="off" placeholder="Masalan, 3-08">
+              <p id="store-count" class="subtle" role="status"></p>
+              <ul id="store-results" class="results" aria-label="Do‘konlar"></ul>
+              <button id="clear-destination" type="button" hidden>Belgilangan do‘konni olib tashlash</button>
+            </div>
+          </div>
+        </section>
+        <section id="help-panel" hidden>
+          <dl class="instructions">
+            <div><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Yurish</dd></div>
+            <div><dt>Sichqoncha</dt><dd>Atrofga qarash</dd></div>
+            <div><dt><kbd>E</kbd></dt><dd>Liftni chaqirish yoki qavat tanlash</dd></div>
+            <div><dt><kbd>M</kbd> <kbd>Esc</kbd></dt><dd>Xarita va menyu</dd></div>
+            <div><dt><kbd>F</kbd></dt><dd>To‘liq ekran</dd></div>
+          </dl>
+          <p class="subtle">Eskalatorga chiqib, belgilangan qavatga o‘ting.</p>
+        </section>
+        <section id="graphics-panel" hidden>
+          <label for="quality">Tasvir sifati</label>
+          <select id="quality"></select>
+          <p id="quality-note" class="subtle"></p>
+        </section>
+        <section id="order-panel" hidden>
+          <p>Do‘kon buyurtmalari hozircha qabul qilinmayapti.</p>
+        </section>
+      </dialog>
+      <output id="metrics" hidden></output>
+    </main>
+  </body>
+</html>

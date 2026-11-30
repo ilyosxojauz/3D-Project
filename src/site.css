@@ -1,0 +1,128 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #24201c;
+  color: #f5eee5;
+  --ink: #191713;
+  --gold: #e2c5a2;
+  --muted: #c8baaa;
+  --rule: #d1b99d38;
+  --margin: clamp(1rem, 3.5vw, 3.5rem);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { position: relative; isolation: isolate; height: 100svh; overflow: hidden; }
+.visual, .scrim { position: absolute; inset: 0; }
+.visual {
+  z-index: -2;
+  background: #3a3027 url("./assets/entrance.jpg") center / cover no-repeat;
+}
+.visual canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 220ms ease-out; }
+.entered .visual canvas { opacity: 1; }
+.scrim {
+  z-index: -1;
+  background: linear-gradient(7deg, #1e1915ef, #1d181399 30%, transparent 72%),
+    linear-gradient(90deg, #201a1548, transparent 70%);
+}
+.entered .scrim { background: linear-gradient(0deg, #17141072, transparent 27%); }
+
+.caption { position: absolute; bottom: clamp(2.5rem, 10vh, 7rem); left: var(--margin); right: var(--margin); }
+h1, h2 { margin: 0; font: 400 1rem Georgia, "Times New Roman", serif; }
+h1 { font-size: clamp(3.15rem, 8vw, 7.2rem); letter-spacing: -.055em; line-height: .98; }
+h2 { font-size: clamp(1.55rem, 3vw, 2rem); letter-spacing: -.025em; }
+p { margin: .6rem 0 0; line-height: 1.55; }
+.controls, .dock { display: flex; flex-wrap: wrap; gap: .55rem; }
+.controls { margin-top: 1.5rem; }
+
+button, select, input {
+  font: inherit;
+  font-size: .9375rem;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: .66rem .9rem;
+  color: inherit;
+  background: #26221ef2;
+}
+button { cursor: pointer; transition: background-color 150ms, color 150ms, border-color 150ms; }
+button:hover, button[aria-pressed="true"] { background: #40352c; border-color: #c4a685; }
+.primary { color: var(--ink); background: #ead2b3; border-color: transparent; }
+.primary:hover { background: #f7dfc0; border-color: transparent; }
+button:disabled { opacity: .58; cursor: default; }
+:is(button, select, input, [tabindex]):focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+#loading { margin-top: 1.15rem; width: min(18rem, 100%); }
+#loading-text { font-size: .875rem; color: var(--muted); }
+progress { display: block; width: 100%; height: 3px; accent-color: var(--gold); }
+.fullscreen { position: absolute; right: var(--margin); top: var(--margin); }
+.notice { position: absolute; left: var(--margin); top: calc(var(--margin) + 3.1rem); z-index: 3; }
+
+.location, .notice, .destination, #lift-hint, #metrics {
+  padding: .5rem .8rem;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: #211d19ef;
+}
+.location { position: absolute; top: var(--margin); left: var(--margin); }
+.minimap { position: absolute; bottom: var(--margin); left: var(--margin); border-radius: 50%; padding: .35rem; }
+.minimap svg { display: block; width: clamp(5.75rem, 12vw, 9rem); height: auto; }
+.destination { position: absolute; bottom: calc(var(--margin) + clamp(6.65rem, 13vw, 10rem)); left: var(--margin); }
+.dock { position: absolute; right: var(--margin); bottom: var(--margin); justify-content: flex-end; max-width: 65%; }
+.walking-shortcuts { display: none; position: absolute; right: var(--margin); top: var(--margin); }
+.walking .dock, .walking .fullscreen { display: none; }
+.walking .walking-shortcuts { display: block; }
+#lift-hint { position: absolute; bottom: calc(var(--margin) + 3rem); left: 50%; transform: translateX(-50%); pointer-events: none; text-align: center; }
+#metrics { position: absolute; inset: auto var(--margin) 5rem auto; font-size: .8rem; pointer-events: none; }
+
+dialog {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100svh - 2rem);
+  overflow: auto;
+  color: inherit;
+  padding: 1.3rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: #231e19;
+  box-shadow: 0 24px 80px #110c08a0;
+}
+dialog[open] { animation: appear 200ms cubic-bezier(.2,.75,.3,1); }
+dialog::backdrop { background: #20160fa3; }
+@keyframes appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] { animation: none; }
+  button { transition: none; }
+  .visual canvas { transition: none; }
+}
+dialog:has(#directory-panel:not([hidden])) { width: min(47rem, calc(100% - 2rem)); }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.close { padding: .22rem .66rem; font-size: 1.3rem; }
+.directory-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.25rem; }
+.directory-layout > * { min-width: 0; }
+label { display: block; margin: 0 0 .4rem; }
+:is(input, select) { width: 100%; }
+.map-column svg { display: block; margin: .85rem auto 0; width: min(100%, 17rem); }
+.map-shell { fill: #29231e; stroke: #a58969; stroke-width: .7; }
+.map-void { fill: #1c1916; stroke: #8c7358; stroke-width: .7; }
+.map-line { stroke: #79634d; stroke-width: .5; }
+.map-unit { fill: #b4a18d; stroke: transparent; stroke-width: 2; cursor: pointer; }
+.map-unit:is(:hover, :focus, [aria-pressed="true"]), .map-target { fill: #ffe1ab; }
+.map-player { fill: #f8f0e6; stroke: #2c2218; stroke-width: .75; pointer-events: none; }
+.map-lift { fill: #94795e; }
+.results { list-style: none; padding: 0; margin: .45rem 0 .65rem; max-height: min(33vh, 17rem); overflow: auto; }
+.results button { width: 100%; text-align: left; margin-bottom: .3rem; }
+.subtle { color: var(--muted); font-size: .875rem; }
+#lift-floors { display: flex; flex-wrap: wrap; gap: .45rem; }
+#lift-floors button { min-width: 2.75rem; }
+.instructions { margin: 0; }
+.instructions div { display: grid; grid-template-columns: 1fr 1.45fr; gap: .8rem; padding: .6rem 0; border-bottom: 1px solid var(--rule); }
+.instructions dd { margin: 0; }
+kbd { border: 1px solid var(--rule); border-radius: 3px; padding: .05rem .3rem; background: #241e19; }
+
+@media (max-width: 620px) {
+  .dock { max-width: calc(100% - 8.5rem); }
+  .dock button { padding: .5rem .62rem; font-size: .875rem; }
+  .directory-layout { grid-template-columns: 1fr; gap: .8rem; }
+  .map-column svg { width: min(100%, 9rem); }
+  .results { max-height: 22vh; }
+  .destination { max-width: calc(100% - 2rem); }
+}
